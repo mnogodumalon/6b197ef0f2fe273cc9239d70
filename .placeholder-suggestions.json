@@ -1,0 +1,18 @@
+{
+  "FerienhaeuserDialog.tsx": {
+    "haus_name": "z. B. Haus Seeblick",
+    "beschreibung": "Lage, Ausstattung, Besonderheiten",
+    "max_personen": "z. B. 6",
+    "preis_pro_nacht": "z. B. 120"
+  },
+  "BuchungenDialog.tsx": {
+    "haus": "Welches Ferienhaus?",
+    "anreise": "Wann reist der Gast an?",
+    "abreise": "Wann reist der Gast ab?",
+    "gast_vorname": "z. B. Anna",
+    "gast_nachname": "z. B. Müller",
+    "email": "z. B. anna.mueller@beispiel.de",
+    "anzahl_personen": "z. B. 4",
+    "nachricht": "Wünsche oder Fragen des Gastes"
+  }
+}

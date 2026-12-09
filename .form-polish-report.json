@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Ferienhäuser": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne Datumspaar oder Mengen, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Buchungen": {
+      "placeholders_set": 8,
+      "defaults_keys": [
+        "anreise",
+        "abreise",
+        "anzahl_personen",
+        "status"
+      ],
+      "computed_keys": [
+        "_buchung_dauer_naechte",
+        "_buchung_gesamtpreis"
+      ],
+      "reason": "Die Aufenthaltsdauer ergibt sich aus Anreise und Abreise, und der Gesamtpreis aus Nächten mal Preis pro Nacht des Ferienhauses."
+    }
+  }
+}
