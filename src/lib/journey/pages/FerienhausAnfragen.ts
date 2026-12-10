@@ -75,7 +75,7 @@ export function useFerienhausAnfragenPage(): FerienhausAnfragenPage {
   // the frame (base, door, link record, facts), then the page's one section with its send
   const frame = usePageFrame(FerienhausAnfragenSlug, HEAD);
   const { base, record } = frame;
-  const entry = usePublicEntry({ port: base.port, spec: ENTRIES[FerienhausAnfragenSlug], linkedId: base.linkedId, draftKey: FerienhausAnfragenSlug, steps: STEPS, review: REVIEW });
+  const entry = usePublicEntry({ port: base.port, spec: ENTRIES[FerienhausAnfragenSlug], linkedId: base.linkedId, draftKey: FerienhausAnfragenSlug, steps: STEPS, review: REVIEW, stepped: true });
   const { facts, fact } = usePageFacts(record, FACTS);
   // the choice a list narrows by may be the record the entry is about (the chosen teacher) — not a form value
   // (V2 on 0.0.680: the teacher's times waited for „Lehrkraft“ while she was chosen)

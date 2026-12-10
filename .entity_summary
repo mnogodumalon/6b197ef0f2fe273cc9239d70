@@ -55,7 +55,7 @@ createRecordUrl from the service. Note the lowercase `l` in the service path.
   ≡ 3 records at build time
   ⚙ getFerienhaeuser() · getFerienhaeuserEntry(id) · createFerienhaeuserEntry(fields) · updateFerienhaeuserEntry(id, fields) · deleteFerienhaeuserEntry(id) · queryFerienhaeuser({ filter, orderby, limit, offset, fields }) · countFerienhaeuser(filter?)
 - Buchungen (buchungen): haus!^[applookup/select] "Ferienhaus", anreise!^[date/date], abreise!^[date/date], gast_vorname!^[string/text] "Vorname", gast_nachname!^[string/text] "Nachname", email![string/email] "E-Mail", telefon![string/tel], anzahl_personen![number], nachricht[string/textarea], status![lookup/select: angefragt|bestaetigt|abgelehnt|storniert]
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ◈ anreise+abreise → range candidate — YOU decide in .intents-staging/occupancy.json whether it is a stay, which applookup is the booked resource, which status keys do not occupy (AvailabilityRangePicker, form.range; blocked = occupancyFor()) · status → choice (4 options, ChoiceGroup) · haus → record (ferienhaeuser, EntitySelectStep)
   ⚙ getBuchungen() · getBuchungenEntry(id) · createBuchungenEntry(fields) · updateBuchungenEntry(id, fields) · deleteBuchungenEntry(id) · queryBuchungen({ filter, orderby, limit, offset, fields }) · countBuchungen(filter?)
   ✚ EnrichedBuchungen adds ONLY hausName — via enrichBuchungen(buchungen, { ferienhaeuserMap }), all maps required

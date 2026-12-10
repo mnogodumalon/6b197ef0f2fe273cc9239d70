@@ -356,7 +356,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="haus">{labelFor('haus')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="haus"
-          placeholder="Welches Ferienhaus?"
+          placeholder=""
           items={ferienhaeuserListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('ferienhaeuser', r.fields as Record<string, unknown>) || r.record_id,
@@ -376,7 +376,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="anreise">{labelFor('anreise')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="anreise"
-          placeholder="Wann reist der Gast an?"
+          placeholder=""
           mode="date"
           value={fields.anreise ?? null}
           onChange={v => setFields(f => ({ ...f, anreise: v ?? undefined }))}
@@ -392,7 +392,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="abreise">{labelFor('abreise')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="abreise"
-          placeholder="Wann reist der Gast ab?"
+          placeholder=""
           mode="date"
           value={fields.abreise ?? null}
           onChange={v => setFields(f => ({ ...f, abreise: v ?? undefined }))}
@@ -408,7 +408,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="gast_vorname">{labelFor('gast_vorname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="gast_vorname"
-          placeholder="z. B. Anna"
+          placeholder=""
           value={fields.gast_vorname ?? ''}
           onChange={e => setFields(f => ({ ...f, gast_vorname: e.target.value }))}
           required
@@ -423,7 +423,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="gast_nachname">{labelFor('gast_nachname')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="gast_nachname"
-          placeholder="z. B. Müller"
+          placeholder=""
           value={fields.gast_nachname ?? ''}
           onChange={e => setFields(f => ({ ...f, gast_nachname: e.target.value }))}
           required
@@ -440,7 +440,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
           id="email"
           type="email"
           inputMode="email"
-          placeholder="z. B. anna.mueller@beispiel.de"
+          placeholder=""
           value={fields.email ?? ''}
           onChange={e => setFields(f => ({ ...f, email: e.target.value }))}
           required
@@ -476,7 +476,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl_personen')}
-          placeholder="z. B. 4"
+          placeholder=""
           value={fields.anzahl_personen !== undefined ? fields.anzahl_personen : (computedValues['anzahl_personen'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl_personen: clampNumberValue(formEnhancements, 'anzahl_personen', e.target.value) }))}
         />
@@ -490,7 +490,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
         <Label htmlFor="nachricht">{labelFor('nachricht')}</Label>
         <Textarea
           id="nachricht"
-          placeholder="Wünsche oder Fragen des Gastes"
+          placeholder=""
           value={fields.nachricht ?? ''}
           onChange={e => setFields(f => ({ ...f, nachricht: e.target.value }))}
           rows={3}
@@ -709,7 +709,7 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
                 ${scanning
                   ? 'border-primary/40 bg-primary/5'
                   : scanSuccess
-                    ? 'border-green-500/40 bg-green-50/50'
+                    ? 'border-success/40 bg-success/5'
                     : dragOver
                       ? 'border-primary bg-primary/10 scale-[1.01]'
                       : 'border-muted-foreground/25 hover:border-primary/50 hover:bg-muted/50'
@@ -728,11 +728,11 @@ export function BuchungenDialog({ open, onClose, onSubmit, defaultValues, record
                 </div>
               ) : scanSuccess ? (
                 <div className="flex flex-col items-center justify-center py-8 gap-3">
-                  <div className="h-14 w-14 rounded-full bg-green-100 flex items-center justify-center">
-                    <IconCircleCheck className="h-7 w-7 text-green-600" />
+                  <div className="h-14 w-14 rounded-full bg-success/10 flex items-center justify-center">
+                    <IconCircleCheck className="h-7 w-7 text-success" />
                   </div>
                   <div className="text-center">
-                    <p className="text-sm font-medium text-green-700">{t('scan_success')}</p>
+                    <p className="text-sm font-medium text-success">{t('scan_success')}</p>
                     <p className="text-xs text-muted-foreground mt-0.5">{t('scan_success_sub')}</p>
                   </div>
                 </div>

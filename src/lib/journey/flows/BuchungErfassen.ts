@@ -1,7 +1,7 @@
 /**
  * useBuchungErfassenFlow — the plumbing of the flow « Buchung erfassen », generated from the plan.
  *
- * Writes `buchungen`: asks `haus`, `anreise`, `abreise`, `gast_vorname`, `gast_nachname`, `email`, `telefon`, `anzahl_personen`, `nachricht`; sets `status` itself.
+ * Writes `buchungen`: asks `haus`, `email`, `abreise`, `anreise`, `telefon`, `nachricht`, `gast_vorname`, `gast_nachname`, `anzahl_personen`; sets `status` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,19 +16,19 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useBuchungErfassenFlow({
- *     steps: { haus: 1, anreise: 2, abreise: 2, gast_vorname: 2, gast_nachname: 2, email: 2, telefon: 2, anzahl_personen: 2, nachricht: 2 },
+ *     steps: { haus: 1, email: 2, abreise: 2, anreise: 2, telefon: 2, nachricht: 2, gast_vorname: 2, gast_nachname: 2, anzahl_personen: 2 },
  *     items: { haus: r => ({ id: r.id, title: fieldText(r, 'haus_name') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.haus.select} {...flow.pick('haus')} />
- *     <Bound form={flow.forms.buchungen} name="anreise" />
+ *     <Bound form={flow.forms.buchungen} name="email" />
  *     <Bound form={flow.forms.buchungen} name="abreise" />
+ *     <Bound form={flow.forms.buchungen} name="anreise" />
+ *     <Bound form={flow.forms.buchungen} name="telefon" />
+ *     <Bound form={flow.forms.buchungen} name="nachricht" />
  *     <Bound form={flow.forms.buchungen} name="gast_vorname" />
  *     <Bound form={flow.forms.buchungen} name="gast_nachname" />
- *     <Bound form={flow.forms.buchungen} name="email" />
- *     <Bound form={flow.forms.buchungen} name="telefon" />
  *     <Bound form={flow.forms.buchungen} name="anzahl_personen" />
- *     <Bound form={flow.forms.buchungen} name="nachricht" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} variants={flow.actions} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -121,10 +121,10 @@ export function useBuchungErfassenFlow(options: BuchungErfassenFlowOptions = {})
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const variantRef = useRef<string | null>(null);   // the end action the person chose (PV-14)
   const buchungen = useStepForm('buchungen', {
-    fields: ["haus", "anreise", "abreise", "gast_vorname", "gast_nachname", "email", "telefon", "anzahl_personen", "nachricht"],
-    steps: only(steps, ["haus", "anreise", "abreise", "gast_vorname", "gast_nachname", "email", "telefon", "anzahl_personen", "nachricht"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["haus", "anreise", "abreise", "gast_vorname", "gast_nachname", "email", "telefon", "anzahl_personen", "nachricht"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["haus", "anreise", "abreise", "gast_vorname", "gast_nachname", "email", "telefon", "anzahl_personen", "nachricht"]),
+    fields: ["haus", "email", "abreise", "anreise", "telefon", "nachricht", "gast_vorname", "gast_nachname", "anzahl_personen"],
+    steps: only(steps, ["haus", "email", "abreise", "anreise", "telefon", "nachricht", "gast_vorname", "gast_nachname", "anzahl_personen"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["haus", "email", "abreise", "anreise", "telefon", "nachricht", "gast_vorname", "gast_nachname", "anzahl_personen"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["haus", "email", "abreise", "anreise", "telefon", "nachricht", "gast_vorname", "gast_nachname", "anzahl_personen"]),
   });
   const forms: BuchungErfassenForms = { buchungen };
   // the editor of a list is not a record of its own: the review and the success
@@ -204,14 +204,14 @@ export function useBuchungErfassenFlow(options: BuchungErfassenFlowOptions = {})
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('anreise'); if (v !== null && isEmptyValue(buchungen.get('anreise'))) (buchungen.set as (k: string, v: unknown) => void)('anreise', coerce(buchungen, 'anreise', v)); }
+    { const v = linkedParams.get('email'); if (v !== null && isEmptyValue(buchungen.get('email'))) (buchungen.set as (k: string, v: unknown) => void)('email', coerce(buchungen, 'email', v)); }
     { const v = linkedParams.get('abreise'); if (v !== null && isEmptyValue(buchungen.get('abreise'))) (buchungen.set as (k: string, v: unknown) => void)('abreise', coerce(buchungen, 'abreise', v)); }
+    { const v = linkedParams.get('anreise'); if (v !== null && isEmptyValue(buchungen.get('anreise'))) (buchungen.set as (k: string, v: unknown) => void)('anreise', coerce(buchungen, 'anreise', v)); }
+    { const v = linkedParams.get('telefon'); if (v !== null && isEmptyValue(buchungen.get('telefon'))) (buchungen.set as (k: string, v: unknown) => void)('telefon', coerce(buchungen, 'telefon', v)); }
+    { const v = linkedParams.get('nachricht'); if (v !== null && isEmptyValue(buchungen.get('nachricht'))) (buchungen.set as (k: string, v: unknown) => void)('nachricht', coerce(buchungen, 'nachricht', v)); }
     { const v = linkedParams.get('gast_vorname'); if (v !== null && isEmptyValue(buchungen.get('gast_vorname'))) (buchungen.set as (k: string, v: unknown) => void)('gast_vorname', coerce(buchungen, 'gast_vorname', v)); }
     { const v = linkedParams.get('gast_nachname'); if (v !== null && isEmptyValue(buchungen.get('gast_nachname'))) (buchungen.set as (k: string, v: unknown) => void)('gast_nachname', coerce(buchungen, 'gast_nachname', v)); }
-    { const v = linkedParams.get('email'); if (v !== null && isEmptyValue(buchungen.get('email'))) (buchungen.set as (k: string, v: unknown) => void)('email', coerce(buchungen, 'email', v)); }
-    { const v = linkedParams.get('telefon'); if (v !== null && isEmptyValue(buchungen.get('telefon'))) (buchungen.set as (k: string, v: unknown) => void)('telefon', coerce(buchungen, 'telefon', v)); }
     { const v = linkedParams.get('anzahl_personen'); if (v !== null && isEmptyValue(buchungen.get('anzahl_personen'))) (buchungen.set as (k: string, v: unknown) => void)('anzahl_personen', coerce(buchungen, 'anzahl_personen', v)); }
-    { const v = linkedParams.get('nachricht'); if (v !== null && isEmptyValue(buchungen.get('nachricht'))) (buchungen.set as (k: string, v: unknown) => void)('nachricht', coerce(buchungen, 'nachricht', v)); }
     {
       const cur = forms.buchungen.get('haus');
       const fromLink = linkedParams.get('haus');

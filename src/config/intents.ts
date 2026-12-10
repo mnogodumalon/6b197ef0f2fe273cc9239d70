@@ -43,7 +43,7 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/buchung-erfassen', label: { de: 'Buchung erfassen', en: 'Record booking' }, icon: IconCalendarPlus, description: 'Buchung telefonisch oder per Mail erfassen: Haus wählen, Zeitraum und Gastdaten eintragen.' },
+  { path: '/intents/buchung-erfassen', label: { de: 'Buchung erfassen', en: 'Record booking' }, icon: IconCalendarPlus, description: { de: 'Buchung telefonisch oder per Mail erfassen: Haus wählen, Zeitraum und Gastdaten eintragen.', en: 'Record a booking made by phone or email: select house, enter dates and guest details.' } },
   // </custom:intents>
 ];
 
@@ -63,5 +63,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-09T16:18:22+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

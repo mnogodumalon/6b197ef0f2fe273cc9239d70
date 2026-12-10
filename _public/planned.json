@@ -33,26 +33,26 @@
           "op": "create",
           "fields": [
             "haus",
-            "anreise",
+            "email",
             "abreise",
+            "anreise",
+            "telefon",
+            "nachricht",
             "gast_vorname",
             "gast_nachname",
-            "email",
-            "telefon",
-            "anzahl_personen",
-            "nachricht"
+            "anzahl_personen"
           ],
           "preset_fields": {
             "status": "angefragt"
           },
           "typed": [
-            "anreise",
-            "abreise",
-            "gast_vorname",
             "email",
+            "abreise",
+            "anreise",
             "telefon",
-            "anzahl_personen",
-            "nachricht"
+            "nachricht",
+            "gast_vorname",
+            "anzahl_personen"
           ]
         }
       ],
