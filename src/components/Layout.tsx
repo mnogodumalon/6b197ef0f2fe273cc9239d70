@@ -211,9 +211,9 @@ export function Layout() {
       {/* center = eigener Scroll-Container (min-h-0 + overflow-y-auto, wie
           <main> auf den Plattform-Seiten); der Drawer links bleibt stehen. */}
       <div className="[grid-area:center] min-w-0 min-h-0 overflow-y-auto">
-        {/* --la-page-vpadding = the vertical padding; the workbench pages'
-            sticky dock (WorkbenchPage.tsx) keeps that distance, as in the shell. */}
-        <main className={`max-w-screen-2xl ${IS_EMBED ? "p-2 lg:p-4 [--la-page-vpadding:0.5rem] lg:[--la-page-vpadding:1rem]" : "p-6 lg:p-8 [--la-page-vpadding:1.5rem] lg:[--la-page-vpadding:2rem]"}`}>
+        {/* --la-page-vpadding / --la-page-hpadding = the padding; the workbench
+            pages' dock (WorkbenchPage.tsx) cancels it to sit flush, as in the shell. */}
+        <main className={`max-w-screen-2xl ${IS_EMBED ? "p-2 lg:p-4 [--la-page-vpadding:0.5rem] lg:[--la-page-vpadding:1rem] [--la-page-hpadding:0.5rem] lg:[--la-page-hpadding:1rem]" : "p-6 lg:p-8 [--la-page-vpadding:1.5rem] lg:[--la-page-vpadding:2rem] [--la-page-hpadding:1.5rem] lg:[--la-page-hpadding:2rem]"}`}>
           {authError ? (
             <div className="flex flex-col items-center justify-center py-24 gap-4">
               <div className="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center">
