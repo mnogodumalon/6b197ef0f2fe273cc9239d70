@@ -229,12 +229,6 @@ export const PAGE_SECTIONS: Record<string, PageSection[]> = {
       "source": "ferienhaeuser"
     },
     {
-      "type": "custom",
-      "id": "belegungskalender",
-      "kind": "display",
-      "place": "before"
-    },
-    {
       "type": "fields",
       "source": "buchungen",
       "role": "main",

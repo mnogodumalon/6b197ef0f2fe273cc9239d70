@@ -79,19 +79,7 @@ export const PAGES: Record<string, PageSpec> = {
           "field": "haus",
           "preset": true
         },
-        "shownRef": "haus",
-        "customBlocks": [
-          {
-            "id": "belegungskalender",
-            "kind": "display",
-            "binds": "",
-            "fields": [],
-            "uses": [
-              "buchungen"
-            ],
-            "place": "before"
-          }
-        ]
+        "shownRef": "haus"
       }
     ],
     "selections": [

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   addDays,
   addMonths,
@@ -111,6 +111,15 @@ export function AvailabilityRangePicker({
   const [cursor, setCursor] = useState(() =>
     startOfMonth(value.from ? parseISO(value.from) : new Date()),
   );
+  // A start that arrives from OUTSIDE after the mount (a restored draft, a link, a reset) moves the calendar to
+  // its month — G1 on 0.0.687: the draft's arrival was in January, the calendar showed December, and the next click
+  // set a new arrival instead of the departure. A start the visitor clicked here never moves it.
+  const ownFrom = useRef<string | null>(value.from);
+  useEffect(() => {
+    if (!value.from || value.from === ownFrom.current) return;
+    ownFrom.current = value.from;
+    setCursor(startOfMonth(parseISO(value.from)));
+  }, [value.from]);
   const [hint, setHint] = useState<string | null>(null);
   // a chosen stay that touches a full night goes onto the waiting list — said, never refused
   const waiting = Boolean(full.length && value.from && value.to && !rangeIsFree(value.from, value.to, full));
@@ -142,6 +151,7 @@ export function AvailabilityRangePicker({
       return;
     }
     setHint(null);
+    ownFrom.current = iso;
     onChange({ from: iso, to: null });
   };
 
@@ -270,6 +280,20 @@ export function AvailabilityRangePicker({
           );
         })}
       </div>
+
+      {/* One month in a narrow column: the departure may lie in the next one — said under the month, not only
+          behind the small arrow (G1 on 0.0.687: a 552 px column, the end of the stay out of sight). */}
+      {selectingDeparture && months > 1 ? (
+        <button
+          type="button"
+          data-range-next-month=""
+          className="@2xl:hidden inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary underline underline-offset-2"
+          onClick={() => setCursor(c => addMonths(c, 1))}
+        >
+          {t('arp_show_month', { month: format(addMonths(cursor, 1), 'LLLL', { locale }) })}
+          <IconChevronRight size={16} aria-hidden="true" />
+        </button>
+      ) : null}
 
       {hint ? (
         <p className="text-sm text-destructive" role="status">{hint}</p>

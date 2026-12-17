@@ -850,6 +850,7 @@ export const UI_CATALOG: Record<CoreLocale, Record<string, string>> = {
     "arp_legend_selected": "Ausgewählt",
     "arp_prev_month": "Voriger Monat",
     "arp_next_month": "Nächster Monat",
+    "arp_show_month": "Weiter zum {month}",
     "arp_clear": "Auswahl löschen",
     "combo_search": "Suchen…",
     "combo_no_match": "Kein Treffer",
@@ -1732,6 +1733,7 @@ export const UI_CATALOG: Record<CoreLocale, Record<string, string>> = {
     "arp_legend_selected": "Selected",
     "arp_prev_month": "Previous month",
     "arp_next_month": "Next month",
+    "arp_show_month": "On to {month}",
     "arp_clear": "Clear selection",
     "combo_search": "Search…",
     "combo_no_match": "No match",
@@ -1888,7 +1890,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         "name": "Holiday Homes",
         "app_id": "6b197ed576aee9286b3ae8c6",
         "fields": {
-          "haus_name": "House Name",
+          "haus_name": "Name of House",
           "beschreibung": "Description",
           "max_personen": "Maximum Number of Guests",
           "preis_pro_nacht": "Price per Night (€)"
