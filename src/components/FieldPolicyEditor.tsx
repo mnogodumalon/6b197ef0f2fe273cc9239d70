@@ -5,7 +5,7 @@ import {
 } from '@tabler/icons-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import type { PolicyCatalog, PagePolicy, PolicyRow, ListFilter, FilterCondition, FilterField, FilterOp } from '@/lib/publicPagesAdmin';
+import type { PolicyCatalog, PagePolicy, PolicyRow, ListFilter, FilterCondition, FilterField, FilterOp, PageSchemeValue } from '@/lib/publicPagesAdmin';
 import { t } from '@/i18n';
 
 // The owner's field table — one editor for a public page (PublicPageFields)
@@ -26,7 +26,47 @@ const TEXT_LABELS: Record<(typeof TEXT_KEYS)[number], string> = {
 };
 
 function clone(p: PagePolicy): PagePolicy {
-  return JSON.parse(JSON.stringify({ fields: p.fields || {}, lists: p.lists || {}, texts: p.texts || {} }));
+  return JSON.parse(JSON.stringify({ fields: p.fields || {}, lists: p.lists || {}, texts: p.texts || {}, scheme: p.scheme || 'light' }));
+}
+
+// „Darstellung" (0.0.687): the three choices and the miniature of a page in each scheme. The
+// miniature's colours are the Klar design system's own values (light and dark halves of the
+// same pairs as index.css), written out because it must show the OTHER scheme too.
+const SCHEMES: { id: PageSchemeValue; label: string; hint: string }[] = [
+  { id: 'light', label: 'ppa_scheme_light', hint: 'ppa_scheme_light_hint' },
+  { id: 'dark', label: 'ppa_scheme_dark', hint: 'ppa_scheme_dark_hint' },
+  { id: 'auto', label: 'ppa_scheme_auto', hint: 'ppa_scheme_auto_hint' },
+];
+type Look = { bg: string; card: string; fg: string; sub: string; line: string; primary: string };
+const LOOK_LIGHT: Look = { bg: '#f9f8f7', card: '#ffffff', fg: '#000000', sub: '#5f5f5f', line: '#d9d9d9', primary: '#c94300' };
+const LOOK_DARK: Look = { bg: '#1f1f1f', card: '#1b1a19', fg: '#eceae7', sub: '#a3a19e', line: '#3d3d3d', primary: '#e2540e' };
+
+function SchemeSwatches({ id }: { id: PageSchemeValue }) {
+  const pair = id === 'light' ? [LOOK_LIGHT.bg, LOOK_LIGHT.card] : id === 'dark' ? [LOOK_DARK.bg, LOOK_DARK.card] : [LOOK_LIGHT.bg, LOOK_DARK.bg];
+  return (
+    <span className="flex gap-1" aria-hidden="true">
+      {pair.map((c, i) => <span key={i} className="h-5 w-7 rounded-[5px] border border-border" style={{ background: c }} />)}
+    </span>
+  );
+}
+
+function SchemePreview({ look, caption, title }: { look: Look; caption: string; title: string }) {
+  return (
+    <figure className="flex min-w-0 flex-1 flex-col gap-1.5" data-scheme-preview="">
+      <div className="flex h-[168px] flex-col gap-2 rounded-xl border p-3" style={{ background: look.bg, borderColor: look.line }} aria-hidden="true">
+        <div className="truncate text-sm font-bold" style={{ color: look.fg }}>{title}</div>
+        <div className="h-2 w-2/3 rounded" style={{ background: look.sub, opacity: 0.5 }} />
+        <div className="flex flex-col gap-1.5 rounded-lg border p-2" style={{ background: look.card, borderColor: look.line }}>
+          <div className="h-5 rounded-md border" style={{ background: look.bg, borderColor: look.line }} />
+          <div className="h-5 rounded-md border" style={{ background: look.bg, borderColor: look.line }} />
+          <div className="flex h-6 items-center justify-center rounded-md text-[11px] font-semibold" style={{ background: look.primary, color: '#ffffff' }}>
+            {t('ppa_scheme_sample_button')}
+          </div>
+        </div>
+      </div>
+      <figcaption className="text-center text-xs text-muted-foreground">{caption}</figcaption>
+    </figure>
+  );
 }
 
 function isFixed(rule: Rule): boolean {
@@ -198,6 +238,7 @@ export function FieldPolicyEditor(props: FieldPolicyEditorProps) {
     });
     for (const e of lists) if (listKey(a.lists[e]) !== listKey(b.lists[e])) n++;
     for (const k of TEXT_KEYS) if ((a.texts[k] ?? '') !== (b.texts[k] ?? '')) n++;
+    if ((a.scheme ?? 'light') !== (b.scheme ?? 'light')) n++;
     return n;
   }, [draft, saved]);
 
@@ -205,7 +246,9 @@ export function FieldPolicyEditor(props: FieldPolicyEditorProps) {
     setSaving(true);
     setError(null);
     try {
-      const next = await save(draft);
+      // a flow's catalog knows no „Darstellung" — its policy never carries one
+      const { scheme, ...rest } = draft;
+      const next = await save(cat?.scheme ? { ...rest, scheme: scheme ?? 'light' } : rest);
       setCat(next);
       setDraft(clone(next.policy));
       setSaved(clone(next.policy));
@@ -322,7 +365,7 @@ export function FieldPolicyEditor(props: FieldPolicyEditorProps) {
     );
   };
 
-  const nothingToAdjust = !!cat && cat.entities.length === 0 && cat.lists.length === 0;
+  const nothingToAdjust = !!cat && cat.entities.length === 0 && cat.lists.length === 0 && !cat.scheme;
 
   return (
     <div className="space-y-6 pb-24">
@@ -368,7 +411,7 @@ export function FieldPolicyEditor(props: FieldPolicyEditorProps) {
                     <p className="text-sm text-muted-foreground">{summaryOf(ent.entity, ent.fields)}</p>
                   </div>
                   <Button variant="outline" size="sm" onClick={() => toggleEntity(ent.entity)} aria-expanded={isOpen}>
-                    {isOpen ? t('ppa_less') : t('ppa_open')}
+                    {isOpen ? t('ppa_less') : t('ppa_show_fields')}
                   </Button>
                 </div>
                 {isOpen ? (
@@ -541,6 +584,69 @@ export function FieldPolicyEditor(props: FieldPolicyEditorProps) {
               </section>
             );
           })}
+
+          {cat.scheme ? (() => {
+            const mode = draft.scheme ?? 'light';
+            const blocker = mode === 'light' ? '' : cat.scheme.blocker;
+            const title = draft.texts.title || cat.texts.title || t('ppa_scheme_sample_title');
+            const previews: { look: Look; caption: string }[] = mode === 'light' || blocker
+              ? [{ look: LOOK_LIGHT, caption: t('ppa_scheme_for_all') }]
+              : mode === 'dark' ? [{ look: LOOK_DARK, caption: t('ppa_scheme_for_all') }]
+              : [{ look: LOOK_LIGHT, caption: t('ppa_scheme_device_light') }, { look: LOOK_DARK, caption: t('ppa_scheme_device_dark') }];
+            return (
+              <section className="space-y-3" data-scheme-section="" data-scheme-blocker={blocker || undefined}>
+                <h2 className="text-base font-semibold">{t('ppa_scheme')}</h2>
+                <div className="flex flex-col gap-6 lg:flex-row">
+                  <div className="flex min-w-0 flex-1 flex-col gap-3">
+                    <p className="text-sm text-muted-foreground">{t('ppa_scheme_intro')}</p>
+                    <div className="grid gap-3 sm:grid-cols-3" role="group" aria-label={t('ppa_scheme')}>
+                      {SCHEMES.map(opt => {
+                        const on = opt.id === mode;
+                        return (
+                          <button key={opt.id} type="button" aria-pressed={on} data-scheme-option={opt.id}
+                            onClick={() => setDraft(prev => ({ ...prev, scheme: opt.id }))}
+                            className={`flex min-h-[112px] flex-col gap-2 rounded-xl border-2 p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${on ? 'border-primary bg-primary/10' : 'border-border bg-card hover:bg-muted'}`}>
+                            <SchemeSwatches id={opt.id} />
+                            <span className="text-[15px] font-semibold text-foreground">{t(opt.label)}</span>
+                            <span className="text-[13px] leading-snug text-muted-foreground">{t(opt.hint)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {/* with a blocker the visitor gets light — no sentence promises dark next to the reason */}
+                    {!blocker ? (
+                      <p className="text-[13px] leading-relaxed text-muted-foreground">
+                        {t(mode === 'dark' ? 'ppa_scheme_note_dark' : mode === 'auto' ? 'ppa_scheme_note_auto' : 'ppa_scheme_note_light')}
+                        {mode !== 'light' ? ` ${t('ppa_scheme_checked')}` : ''}
+                      </p>
+                    ) : null}
+                    {blocker ? (
+                      <div role="status" data-scheme-reason={blocker} className="flex gap-2 rounded-xl border border-warning bg-warning/10 p-3 text-[13px] leading-relaxed text-foreground">
+                        <IconAlertTriangle size={18} stroke={1.5} className="mt-0.5 shrink-0 text-warning" />
+                        <div className="min-w-0 space-y-1">
+                          <p>{blocker === 'colours' ? t('ppa_scheme_blocked_colours', { n: cat.scheme.count }) : t('ppa_scheme_blocked_unchecked')}</p>
+                          {blocker === 'colours' && cat.scheme.open.length ? (
+                            <ul className="space-y-0.5 text-xs text-muted-foreground">
+                              {cat.scheme.open.map((f, i) => (
+                                <li key={i} className="truncate"><code>{f.file.replace(/^src\//, '')}:{f.line}</code> · {f.text}</li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </div>
+                      </div>
+                    ) : null}
+                    <p className="text-[13px] text-muted-foreground">{t('ppa_scheme_qr')}</p>
+                  </div>
+                  <div className="flex w-full flex-col gap-2 lg:w-[360px]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('ppa_scheme_preview')}</div>
+                    <div className="flex gap-3">
+                      {previews.map(p => <SchemePreview key={p.caption} look={p.look} caption={p.caption} title={title} />)}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            );
+          })() : null}
 
           {showTexts ? (
             <section className="space-y-3">

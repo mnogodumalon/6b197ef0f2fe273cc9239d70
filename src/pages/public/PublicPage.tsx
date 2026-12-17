@@ -42,6 +42,21 @@ export default function PublicPage() {
     return () => { cancelled = true; };
   }, [slug]);
 
+  // „Darstellung" (0.0.687): the page's own scheme, never the owner's cookie. The start script in
+  // index.html reads this attribute (dark | auto → the visitor's device); without it the page is
+  // light. Klar writes `scheme` into the config only after a clean colour check of the view.
+  useEffect(() => {
+    let cancelled = false;
+    const root = document.documentElement;
+    loadPublicPagesConfig(slug).then((cfg) => {
+      const scheme = slug ? cfg?.pages[slug]?.scheme : undefined;
+      if (cancelled) return;
+      if (scheme === 'dark' || scheme === 'auto') root.setAttribute('data-public-scheme', scheme);
+      else root.removeAttribute('data-public-scheme');
+    });
+    return () => { cancelled = true; root.removeAttribute('data-public-scheme'); };
+  }, [slug]);
+
   // EF-57: a page reached only through a record's doors has no page-wide grant. A link
   // without doors, or with doors that are gone (renewed, the record deleted), opens NOTHING —
   // the visitor reads one clear sentence, never an empty table, never another record's data.

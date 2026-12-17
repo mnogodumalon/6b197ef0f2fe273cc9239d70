@@ -115,6 +115,8 @@ export interface PublicPageConfig {
    *  is no page-wide grant. A link without (or with dead) doors opens nothing: PublicPage
    *  shows „Dieser Link ist nicht mehr gültig“ before the page's own code runs. */
   door_only?: boolean;
+  /** „Darstellung" (0.0.687): dark | auto only after a clean colour check of the view; absent = light. */
+  scheme?: 'dark' | 'auto';
   door_per_record?: {
     entity: string;
     app_id: string;

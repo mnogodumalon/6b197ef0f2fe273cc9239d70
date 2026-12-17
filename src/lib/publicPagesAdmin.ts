@@ -157,10 +157,25 @@ export interface ListPolicy {
   agent_scope?: 'keep' | 'drop' | null;
 }
 
+export type PageSchemeValue = 'light' | 'dark' | 'auto';
+
 export interface PagePolicy {
   fields: Record<string, Record<string, FieldPolicyRule>>;
   lists: Record<string, ListPolicy>;
   texts: Record<string, string>;
+  /** „Darstellung" (0.0.687) — public pages only; absent = light. */
+  scheme?: PageSchemeValue;
+}
+
+/** What the page's „Darstellung" does: the owner's wish, what visitors get, and what keeps the
+ *  page light — `blocker` is known before saving (the colour check of the last build). */
+export interface PageScheme {
+  wish: PageSchemeValue;
+  shown: PageSchemeValue;
+  reason: '' | 'colours' | 'not_checked';
+  blocker: '' | 'colours' | 'not_checked';
+  open: { file: string; line: number; kind: string; text: string }[];
+  count: number;
 }
 
 export interface PolicyRow {
@@ -196,6 +211,8 @@ export interface PolicyCatalog {
     filter_fields?: FilterField[];
   }[];
   texts: Record<string, string>;
+  /** Public pages only (a flow's catalog has none). */
+  scheme?: PageScheme;
   page?: PublicPageSummary;
 }
 

@@ -14,12 +14,17 @@
  *   node scripts/check-scheme.mjs --json f   → also writes { healed, findings } to f
  *   node scripts/check-scheme.mjs --heal     → first rewrites what has ONE right
  *                                              answer (hsl(var(--token)) → var(--token))
+ *   node scripts/check-scheme.mjs --public --json f
+ *                                            → the PUBLIC pages instead, one verdict per
+ *                                              page: { pages: { <slug>: { files, findings } } }
  *
- * Generator-owned files are not judged (an update replaces them), public pages
- * neither (they stay light).
+ * Generator-owned files are not judged (an update replaces them). Public pages
+ * are not part of the dashboard's verdict: each one is judged alone (--public)
+ * over the files its view imports, and the owner's "Darstellung" of that page
+ * shows dark only when its list is empty (public_pages.page_scheme, 0.0.687).
  */
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 
 const OWNED = new Set(["src/App.tsx", "src/components/AddressAutocomplete.tsx", "src/components/AttachmentsSection.tsx", "src/components/BudgetTracker.tsx", "src/components/Combobox.tsx", "src/components/ConfirmDialog.tsx", "src/components/DashboardGrid.tsx", "src/components/DashboardStates.tsx", "src/components/DatePicker.tsx", "src/components/EntityCrud.tsx", "src/components/EntitySelectStep.tsx", "src/components/ErrorBoundary.tsx", "src/components/ErrorBus.tsx", "src/components/FieldPolicyEditor.tsx", "src/components/HeroBanner.tsx", "src/components/IntentPolicyLoader.tsx", "src/components/IntentWizardShell.tsx", "src/components/IntentsNav.tsx", "src/components/Layout.tsx", "src/components/NavRows.tsx", "src/components/PageJobDialog.tsx", "src/components/PageJobStatus.tsx", "src/components/PageShell.tsx", "src/components/PickExistingDialog.tsx", "src/components/PlanNotice.tsx", "src/components/PublicShell.tsx", "src/components/SatelliteSection.tsx", "src/components/StatCard.tsx", "src/components/StatusBadge.tsx", "src/components/ToolButton.tsx", "src/components/VersionCheck.tsx", "src/components/WorkList.tsx", "src/components/blocks/AvailabilityRangePicker.tsx", "src/components/blocks/Bound.tsx", "src/components/blocks/BudgetTracker.tsx", "src/components/blocks/ChoiceChecks.tsx", "src/components/blocks/ChoiceGroup.tsx", "src/components/blocks/EntitySelectStep.tsx", "src/components/blocks/Field.tsx", "src/components/blocks/FieldErrorSummary.tsx", "src/components/blocks/FileField.tsx", "src/components/blocks/GeoField.tsx", "src/components/blocks/InlineCreate.tsx", "src/components/blocks/IntentWizardShell.tsx", "src/components/blocks/ListEntries.tsx", "src/components/blocks/LoadProblem.tsx", "src/components/blocks/OptionVote.tsx", "src/components/blocks/StatusBadge.tsx", "src/components/blocks/StepNav.tsx", "src/components/blocks/SubmissionLinkBox.tsx", "src/components/blocks/SuccessStep.tsx", "src/components/blocks/SuggestionPicker.tsx", "src/components/blocks/SummaryStep.tsx", "src/components/blocks/ViewTextEditor.tsx", "src/components/details/BuchungenDetails.tsx", "src/components/details/FerienhaeuserDetails.tsx", "src/components/dialogs/BuchungenDialog.tsx", "src/components/dialogs/FerienhaeuserDialog.tsx", "src/components/public/CustomSlot.tsx", "src/components/public/DesignedDisplay.tsx", "src/components/public/DesignedEntry.tsx", "src/components/public/DesignedList.tsx", "src/components/public/DesignedPage.tsx", "src/components/public/DesignedVote.tsx", "src/components/public/custom/index.ts", "src/components/widgets/CalendarWidget.example.tsx", "src/components/widgets/CalendarWidget.tsx", "src/components/widgets/ChartWidget.example.tsx", "src/components/widgets/ChartWidget.tsx", "src/components/widgets/JoinQr.tsx", "src/components/widgets/KanbanWidget.example.tsx", "src/components/widgets/KanbanWidget.tsx", "src/components/widgets/MapWidget.example.tsx", "src/components/widgets/MapWidget.tsx", "src/components/widgets/MediaViewer.example.tsx", "src/components/widgets/MediaViewer.tsx", "src/components/widgets/PublicPageQr.tsx", "src/components/widgets/QrCode.example.tsx", "src/components/widgets/QrCode.tsx", "src/components/widgets/RecordDoorLink.tsx", "src/components/widgets/RecordView.example.tsx", "src/components/widgets/RecordView.tsx", "src/components/widgets/ResourceTimeline.example.tsx", "src/components/widgets/ResourceTimeline.tsx", "src/components/widgets/SubmissionEditLink.tsx", "src/components/widgets/primitives.ts", "src/config/ai-features.ts", "src/config/designs.ts", "src/config/device.ts", "src/config/entries.ts", "src/config/form-enhancements/Buchungen.ts", "src/config/form-enhancements/Ferienhaeuser.ts", "src/config/form-enhancements/types.ts", "src/config/intents.ts", "src/config/journey.ts", "src/config/lists.ts", "src/config/pages.ts", "src/config/plan.ts", "src/hooks/useDashboardData.ts", "src/hooks/useLiveRecords.ts", "src/hooks/usePageJobs.ts", "src/i18n/common.ts", "src/i18n/index.ts", "src/index.css", "src/lib/ai.ts", "src/lib/appMap.ts", "src/lib/colorScheme.ts", "src/lib/consent.ts", "src/lib/enrich.ts", "src/lib/formatters.ts", "src/lib/intentsAdmin.ts", "src/lib/journey/displayOrder.ts", "src/lib/journey/draft.ts", "src/lib/journey/exclusive.ts", "src/lib/journey/fields.ts", "src/lib/journey/flowLinks.ts", "src/lib/journey/flows/BuchungErfassen.ts", "src/lib/journey/format.ts", "src/lib/journey/index.ts", "src/lib/journey/intentPolicy.ts", "src/lib/journey/messages.ts", "src/lib/journey/occupancy.ts", "src/lib/journey/ownSubmissions.ts", "src/lib/journey/pageFrame.ts", "src/lib/journey/pageSpec.ts", "src/lib/journey/pages/FerienhausAnfragen.ts", "src/lib/journey/policy.ts", "src/lib/journey/port.ts", "src/lib/journey/publicColumn.ts", "src/lib/journey/publicPort.ts", "src/lib/journey/publicSend.ts", "src/lib/journey/ranking.ts", "src/lib/journey/readFailures.ts", "src/lib/journey/recordLabels.ts", "src/lib/journey/refNames.ts", "src/lib/journey/reference.ts", "src/lib/journey/rules.ts", "src/lib/journey/search.ts", "src/lib/journey/selectMode.ts", "src/lib/journey/submissions.ts", "src/lib/journey/suggestions.ts", "src/lib/journey/summary.ts", "src/lib/journey/upload.ts", "src/lib/journey/useChildList.ts", "src/lib/journey/useCounters.ts", "src/lib/journey/useEntrySections.ts", "src/lib/journey/useJourneySubmit.ts", "src/lib/journey/useLiveList.ts", "src/lib/journey/useOccupancy.ts", "src/lib/journey/useOptionVote.ts", "src/lib/journey/usePageSend.ts", "src/lib/journey/usePolicy.ts", "src/lib/journey/usePublicEntry.ts", "src/lib/journey/usePublicList.ts", "src/lib/journey/usePublicPage.ts", "src/lib/journey/useRecordCount.ts", "src/lib/journey/useRecordSearch.ts", "src/lib/journey/useStepForm.ts", "src/lib/journey/visitorKey.ts", "src/lib/journey/votes.ts", "src/lib/origin.ts", "src/lib/pageJobs.ts", "src/lib/permissions.ts", "src/lib/polish.ts", "src/lib/publicClient.ts", "src/lib/publicDoors.ts", "src/lib/publicPagesAdmin.ts", "src/lib/sentry.ts", "src/lib/stale-bundle.ts", "src/pages/AppMap.tsx", "src/pages/DashboardReady.tsx", "src/pages/IntentFields.tsx", "src/pages/IntentsAdmin.tsx", "src/pages/PublicPageFields.tsx", "src/pages/PublicPagesAdmin.tsx", "src/pages/WorkbenchPage.tsx", "src/pages/public/PublicFormPage.tsx", "src/pages/public/PublicPage.tsx", "src/pages/public/designed/FerienhausAnfragen.tsx", "src/pages/public/designed/index.ts", "src/pages/public/registry.tsx", "src/services/journeyPort.ts", "src/theme/custom-colors.css", "src/types/enriched.ts", "src/types/la-widgets.d.ts", "src/types/leaflet-plugins.d.ts"]);
 const args = process.argv.slice(2);
@@ -27,6 +32,7 @@ const HEAL = args.includes('--heal');
 const JSON_OUT = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
 // --file <page>: ONE file — the flow lane's own staged page (check-staging), while the lane can still fix it
 const ONLY = args.includes('--file') ? args[args.indexOf('--file') + 1] : null;
+const PUBLIC = args.includes('--public');
 
 const HUES = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose';
 const DARK_CARD = [27, 26, 25];
@@ -113,11 +119,51 @@ function walk(dir, skipDirs) {
   }
   return out;
 }
-const sources = ONLY ? [ONLY] : [...new Set([
-  ...walk('src/pages', ['public']),
-  ...walk('src/components/custom', []),
-  ...walk('src/components/overview', []),
-])].filter(f => /\.tsx?$/.test(f) && !f.endsWith('.example.tsx') && !OWNED.has(f));
+// --public: every declared page with the agent-written files its view reaches through
+// its imports (relative and @/); the generator's own views (the form, a designed drawing)
+// reach none and are clean by construction — they use tokens only.
+function readJson(f) { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } }
+function resolveImport(from, spec) {
+  const base = spec.startsWith('@/') ? join('src', spec.slice(2)) : join(dirname(from), spec);
+  for (const ext of ['', '.tsx', '.ts', '/index.tsx', '/index.ts']) {
+    const f = base + ext;
+    if (existsSync(f) && statSync(f).isFile()) return f;
+  }
+  return null;
+}
+function viewFiles(component) {
+  if (!component || component.startsWith('designed/')) return [];
+  const start = join('src/pages/public', component + '.tsx');
+  const seen = new Set();
+  const todo = existsSync(start) ? [start] : [];
+  while (todo.length) {
+    const f = todo.pop();
+    if (seen.has(f)) continue;
+    seen.add(f);
+    if (!/\.tsx?$/.test(f)) continue;
+    const src = readFileSync(f, 'utf8');
+    for (const m of src.matchAll(/(?:from\s*|import\s*\(\s*|import\s+)['"]((?:\.{1,2}\/|@\/)[^'"]+)['"]/g)) {
+      const r = resolveImport(f, m[1]);
+      if (r && !seen.has(r)) todo.push(r);
+    }
+  }
+  return [...seen].filter(f => !OWNED.has(f) && !f.startsWith('src/components/ui/') && !f.endsWith('.example.tsx')
+    && f !== 'src/index.css' && (/\.tsx?$/.test(f) || f.endsWith('.css')));
+}
+const PAGES = {};
+if (PUBLIC) {
+  const surface = readJson('_public/surface.json');
+  for (const p of (surface && Array.isArray(surface.pages) ? surface.pages : [])) {
+    if (p && typeof p.slug === 'string') PAGES[p.slug] = viewFiles(String(p.component || ''));
+  }
+}
+const sources = ONLY ? [ONLY] : PUBLIC
+  ? [...new Set(Object.values(PAGES).flat())].filter(f => /\.tsx?$/.test(f))
+  : [...new Set([
+    ...walk('src/pages', ['public']),
+    ...walk('src/components/custom', []),
+    ...walk('src/components/overview', []),
+  ])].filter(f => /\.tsx?$/.test(f) && !f.endsWith('.example.tsx') && !OWNED.has(f));
 
 function declared(css, selector) {
   const names = new Set();
@@ -335,6 +381,23 @@ for (const file of sources) {
 
 // one staged page: only its own places count (the colour file is the dashboard's)
 if (ONLY) for (let i = findings.length - 1; i >= 0; i--) if (findings[i].file !== ONLY) findings.splice(i, 1);
+if (PUBLIC) {
+  // a page owns the places in its files; the colour file is shared by every page with a view of its own
+  const pages = {};
+  for (const [slug, files] of Object.entries(PAGES)) {
+    const own = new Set(files);
+    pages[slug] = { files, findings: files.length ? findings.filter(f => own.has(f.file) || f.file === CUSTOM_FILE) : [] };
+  }
+  const mine = new Set(Object.values(pages).flatMap(p => p.findings));
+  for (let i = findings.length - 1; i >= 0; i--) if (!mine.has(findings[i])) findings.splice(i, 1);
+  if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify({ healed, pages }, null, 2));
+  for (const [slug, p] of Object.entries(pages)) {
+    for (const f of p.findings) console.log(`SCHEME[${slug}]: ${f.file}:${f.line} — ${f.kind} — ${f.text} — ${f.why}`);
+  }
+  const red = Object.entries(pages).filter(([, p]) => p.findings.length).map(([slug]) => slug);
+  console.log(red.length ? `check-scheme --public: stays light — ${red.join(', ')}` : `check-scheme --public: OK — ${Object.keys(pages).length} page(s) can be dark`);
+  process.exit(0);
+}
 const out = { healed, findings };
 if (JSON_OUT) writeFileSync(JSON_OUT, JSON.stringify(out, null, 2));
 if (healed) console.log(`check-scheme: ${healed} hsl(var(--token)) rewritten to var(--token)`);

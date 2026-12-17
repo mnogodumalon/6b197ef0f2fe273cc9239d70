@@ -251,7 +251,8 @@
  * The DARK halves of the same `--klar-*` pairs as above (one line per token, the same comment), so the content
  * matches the platform's header and drawer next to it. Written as a second block, never as light-dark() or
  * color-mix(): the sandbox's CSS chain is older than a local one (see CLAUDE.md "Hand-written CSS").
- * A public page (#/public) never gets the class — it stays light. */
+ * A public page (#/public) gets the class only through its own „Darstellung" (dark, or auto on a dark device),
+ * never through the owner's cookie. QR codes (fixed fills) and map tiles (images) stay light in either scheme. */
 .dark {
   --background: #1f1f1f;             /* klar: color-background-neutral-secondary */
   --foreground: #eceae7;             /* klar: color-text-default-primary */
