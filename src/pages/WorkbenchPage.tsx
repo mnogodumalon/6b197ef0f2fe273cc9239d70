@@ -81,3 +81,18 @@ export function PublicPagesPage() {
     </SectionLayout>
   );
 }
+
+/**
+ * `#/ablaeufe`, `#/ablaeufe/:slug[/:tab]` (0.0.691): the cards of `la-klar-flows-page` next to the
+ * dock; a slug opens that flow's detail (tabs Übersicht, Felder). It replaces „Abläufe verwalten“
+ * (`#/verwaltung/ablaeufe` redirects here). Mounted directly — the platform shell has no flows
+ * section yet. The flows themselves stay this dashboard's React pages (`#/intents/…`).
+ */
+export function FlowsPage() {
+  const { slug, tab } = useParams();
+  return (
+    <SectionLayout>
+      <la-klar-flows-page className={PAGE_CLASS} appgroup-id={APPGROUP_ID} flow={slug} tab={tab} />
+    </SectionLayout>
+  );
+}

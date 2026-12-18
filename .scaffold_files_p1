@@ -703,7 +703,7 @@ export class LivingAppsService {
 import '@/lib/sentry';
 import '@/lib/stale-bundle';
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Routes, Route, useLocation, useParams } from 'react-router-dom';
 import { locale, onLocaleChange, syncProfileLocale, t } from '@/i18n';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { ErrorBusProvider } from '@/components/ErrorBus';
@@ -717,13 +717,12 @@ const Layout = lazy(() => import('@/components/Layout').then(m => ({ default: m.
 const DashboardReady = lazy(() => import('@/pages/DashboardReady'));
 const PublicPagesAdmin = lazy(() => import('@/pages/PublicPagesAdmin'));
 const PublicPageFields = lazy(() => import('@/pages/PublicPageFields'));
-const IntentFields = lazy(() => import('@/pages/IntentFields'));
-const IntentsAdmin = lazy(() => import('@/pages/IntentsAdmin'));
 const AppMap = lazy(() => import('@/pages/AppMap'));
 // Workbench sections (PLAN C2, O6): ReWe page widget + la-dock, the Klar elements come from the embeds.
 const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
+const FlowsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FlowsPage })));
 // <custom:imports>
 const IntentBuchungErfassenPage = lazy(() => import('@/pages/intents/BuchungErfassenPage'));
 import { DashboardSkeleton } from '@/components/DashboardStates';
@@ -732,6 +731,12 @@ import { DashboardSkeleton } from '@/components/DashboardStates';
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
 // dashboard users never pay for them, anonymous visitors skip the dashboard.
 const PublicPage = lazy(() => import('@/pages/public/PublicPage'));
+
+/** The old field page of a flow (`#/verwaltung/ablaeufe/<slug>/felder`) → the flow's detail, tab „Felder“. */
+function FlowFieldsRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/ablaeufe/${encodeURIComponent(slug ?? '')}/felder`} replace />;
+}
 
 function RouteNotFound() {
   const { pathname } = useLocation();
@@ -810,9 +815,10 @@ export default function App() {
               {/* </custom:bare-routes> */}
               <Route element={<Suspense fallback={null}><Layout /></Suspense>}>
                 <Route index element={<DashboardReady />} />
-                <Route path="verwaltung/ablaeufe" element={<IntentsAdmin />} />
+                {/* „Abläufe verwalten“ is the workbench page „Abläufe“ now; old links land there */}
+                <Route path="verwaltung/ablaeufe" element={<Navigate to="/ablaeufe" replace />} />
                 <Route path="verwaltung/anwendung" element={<AppMap />} />
-                <Route path="verwaltung/ablaeufe/:slug/felder" element={<IntentFields />} />
+                <Route path="verwaltung/ablaeufe/:slug/felder" element={<FlowFieldsRedirect />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 <Route path="verwaltung/oeffentliche-seiten/:slug/felder" element={<PublicPageFields />} />
                 <Route path="werkzeuge" element={<ToolsPage />} />
@@ -824,6 +830,9 @@ export default function App() {
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 <Route path="oeffentliche-seiten/:appId/:slug" element={<PublicPagesPage />} />
                 <Route path="oeffentliche-seiten/:appId/:slug/:tab" element={<PublicPagesPage />} />
+                <Route path="ablaeufe" element={<FlowsPage />} />
+                <Route path="ablaeufe/:slug" element={<FlowsPage />} />
+                <Route path="ablaeufe/:slug/:tab" element={<FlowsPage />} />
                 {/* <custom:routes> */}
                 <Route path="intents/buchung-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentBuchungErfassenPage /></Suspense>} />
                 {/* </custom:routes> */}

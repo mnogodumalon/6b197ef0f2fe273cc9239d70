@@ -6,9 +6,9 @@
       "An- und Abreisedatum": "Arrival and departure date",
       "Anfrage senden": "Send request",
       "Anreisen in 30 Tagen": "Arrivals in 30 days",
-      "Belegung je Ferienhaus": "Occupancy by holiday home",
+      "Belegung je Ferienhaus": "Occupancy per holiday home",
       "Bitte wähle zuerst ein Ferienhaus.": "Please select a holiday home first.",
-      "Buchung erfassen": "Record booking",
+      "Buchung erfassen": "Add booking",
       "Danke — deine Anfrage ist bei uns angekommen. Wir melden uns bei dir.": "Thank you — we've received your request. We'll get back to you.",
       "Das Haus bietet Platz für bis zu {0} Personen.": "The house sleeps up to {0} guests.",
       "Das Haus ist nur für {0} Personen ausgelegt.": "The house is only designed for {0} guests.",
@@ -39,7 +39,7 @@
       "Offene Anfragen": "Open requests",
       "Prüfen": "Review",
       "Reisezeitraum": "Travel dates",
-      "Weitere Anfrage stellen": "Submit another request",
+      "Weitere Anfrage stellen": "Make another request",
       "Wird gesendet …": "Sending …",
       "Wunschhaus": "Preferred house",
       "Wähle dein Ferienhaus": "Choose your holiday home",
@@ -51,7 +51,7 @@
       "bis {0} Personen · {1} pro Nacht": "up to {0} guests · {1} per night",
       "{0} Nächte belegt ({1} %)": "{0} nights occupied ({1} %)",
       "{0} Personen": "{0} guests",
-      "{0} warten auf deine Antwort — zuerst Anreise {1}.": "{0} awaiting your reply — first arrival {1}."
+      "{0} warten auf deine Antwort — zuerst Anreise {1}.": "{0} awaiting your reply — earliest arrival {1}."
     }
   },
   "v": 1

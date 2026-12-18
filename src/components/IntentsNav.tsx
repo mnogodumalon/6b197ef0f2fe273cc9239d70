@@ -37,7 +37,7 @@ export function isPendingWindowOpen(pending: boolean, since: string | null, maxM
   return now - started < maxMinutes * 60_000;
 }
 
-const MANAGE_PATH = '/verwaltung/ablaeufe';
+const MANAGE_PATH = '/ablaeufe';
 // The application map — what the built application does and what the owner
 // may change on the running application; a second gear row below "manage".
 const MAP_PATH = '/verwaltung/anwendung';
@@ -89,7 +89,7 @@ export function IntentsNav() {
       title: t('ia_manage'),
       url: `#${MANAGE_PATH}`,
       icon: <IconSettings size={16} />,
-      here: location.pathname === MANAGE_PATH,
+      here: location.pathname === MANAGE_PATH || location.pathname.startsWith(`${MANAGE_PATH}/`),
     });
     // „Deine Anwendung“ only when there is a map: a dashboard that was never
     // orchestrated (legacy, or the update flow added the page) has nothing to show there

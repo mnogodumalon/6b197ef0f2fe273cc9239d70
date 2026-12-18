@@ -61,6 +61,8 @@ declare namespace React {
       /** Workbench page „Öffentliche Seiten“ (0.0.690): cards; `page` (slug) + `tab` open its detail in the dock. */
       'la-klar-public-pages-page': LaWidgetProps<{ 'appgroup-id'?: string; page?: string; tab?: string }>;
       'la-klar-public-page-detail': LaWidgetProps<{ 'appgroup-id'?: string; slug?: string; tab?: string }>;
+      'la-klar-flows-page': LaWidgetProps<{ 'appgroup-id'?: string; flow?: string; tab?: string }>;
+      'la-klar-flow-detail': LaWidgetProps<{ 'appgroup-id'?: string; slug?: string; tab?: string }>;
       /** Header switch „Assistent“ (slot `actions` of la-header-bar-widget). */
       'la-klar-assistant-toggle': LaWidgetProps<{ 'appgroup-id'?: string }>;
       'la-klar-assistant-panel': LaWidgetProps<{ 'appgroup-id'?: string; context?: string }>;
