@@ -46,6 +46,29 @@
         "lists": {},
         "texts": {}
       }
+    },
+    {
+      "slug": "ferienhaus-anfragen-kopie-2",
+      "type": "custom",
+      "entity": "buchungen",
+      "title": "Ferienhaus anfragen (Kopie)",
+      "published": false,
+      "fields": [
+        "haus",
+        "anreise",
+        "abreise",
+        "gast_vorname",
+        "gast_nachname",
+        "email",
+        "telefon",
+        "anzahl_personen",
+        "nachricht"
+      ],
+      "policy": {
+        "fields": {},
+        "lists": {},
+        "texts": {}
+      }
     }
   ]
 }
