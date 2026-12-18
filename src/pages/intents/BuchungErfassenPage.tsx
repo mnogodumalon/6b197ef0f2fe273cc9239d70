@@ -96,6 +96,7 @@ export default function BuchungErfassenPage() {
         needs={['haus']}
       >
         <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">{tx('Telefonische Buchungen bitte am selben Tag bestätigen.')}</p>
           <Field form={form} name="anreise">
             <AvailabilityRangePicker {...form.range('anreise', 'abreise', { blocked: belegung.blocked })} />
           </Field>
