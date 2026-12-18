@@ -201,6 +201,71 @@ export const ENTRY_DESIGNS: Record<string, EntryDesign> = {
       }
     ],
     "review": true
+  },
+  "ferienhaus-anfragen-kopie-2": {
+    "head": "invitation",
+    "eyebrow": "Urlaub am See",
+    "lead": "Wählen Sie Ihre Reisedaten im Kalender und schicken Sie uns Ihre unverbindliche Anfrage.",
+    "facts": [
+      "max_personen",
+      "preis_pro_nacht"
+    ],
+    "subject": "card",
+    "question": "Wann möchten Sie kommen und wie erreichen wir Sie?",
+    "fields": [
+      "anreise",
+      "abreise",
+      "anzahl_personen",
+      "gast_vorname",
+      "gast_nachname",
+      "email",
+      "telefon",
+      "nachricht"
+    ],
+    "labels": {
+      "anreise": "Anreise",
+      "abreise": "Abreise",
+      "anzahl_personen": "Anzahl Personen",
+      "gast_vorname": "Vorname",
+      "gast_nachname": "Nachname",
+      "email": "E-Mail",
+      "telefon": "Telefon",
+      "nachricht": "Nachricht"
+    },
+    "placeholders": {
+      "anzahl_personen": "Wie viele Gäste kommen?",
+      "gast_vorname": "Ihr Vorname",
+      "gast_nachname": "Ihr Nachname",
+      "email": "name@beispiel.de",
+      "telefon": "Für Rückfragen",
+      "nachricht": "Wünsche oder Fragen an uns (optional)"
+    },
+    "send": "Anfrage abschicken",
+    "thanks": "Danke, Ihre Anfrage ist bei uns angekommen.",
+    "another": "Weitere Anfrage stellen",
+    "code": "hide",
+    "entries": "hidden",
+    "steps": [
+      {
+        "title": "Reisezeit",
+        "fields": [
+          "anreise",
+          "abreise",
+          "anzahl_personen"
+        ]
+      },
+      {
+        "title": "Ihre Daten",
+        "fields": [
+          "gast_vorname",
+          "gast_nachname",
+          "email",
+          "telefon",
+          "nachricht"
+        ]
+      }
+    ],
+    "review": true
   }
 };
 
@@ -325,6 +390,42 @@ export const PAGE_SECTIONS: Record<string, PageSection[]> = {
     }
   ],
   "ferienhaus-anfragen-kopie": [
+    {
+      "type": "pick",
+      "source": "ferienhaeuser"
+    },
+    {
+      "type": "fields",
+      "source": "buchungen",
+      "role": "main",
+      "fields": [
+        "anreise",
+        "abreise",
+        "anzahl_personen"
+      ],
+      "step": 1
+    },
+    {
+      "type": "period"
+    },
+    {
+      "type": "fields",
+      "source": "buchungen",
+      "role": "main",
+      "fields": [
+        "gast_vorname",
+        "gast_nachname",
+        "email",
+        "telefon",
+        "nachricht"
+      ],
+      "step": 2
+    },
+    {
+      "type": "review"
+    }
+  ],
+  "ferienhaus-anfragen-kopie-2": [
     {
       "type": "pick",
       "source": "ferienhaeuser"

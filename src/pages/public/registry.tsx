@@ -15,5 +15,6 @@ import { lazy } from 'react';
 export const PUBLIC_PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
   // <public:pages>
   'ferienhaus-anfragen': lazy(() => import('@/pages/public/FerienhausAnfragenView')),
+  'ferienhaus-anfragen-kopie-2': lazy(() => import('@/pages/public/FerienhausAnfragenKopie2View')),
   // </public:pages>
 };
