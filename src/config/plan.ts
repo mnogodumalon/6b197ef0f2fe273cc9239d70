@@ -154,6 +154,13 @@ export const DOOR_PARENTS: Record<string, { entity: string; linkParam: string; p
     "param": "tor",
     "statusField": null,
     "closedValues": []
+  },
+  "ferienhaus-anfragen-kopie": {
+    "entity": "ferienhaeuser",
+    "linkParam": "haus",
+    "param": "tor",
+    "statusField": null,
+    "closedValues": []
   }
 };
 

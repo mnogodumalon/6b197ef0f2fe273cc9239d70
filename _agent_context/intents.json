@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/buchung-erfassen",
+      "label": "Buchung erfassen",
+      "description": "Buchung telefonisch oder per Mail erfassen: Haus wählen, Zeitraum und Gastdaten eintragen.",
+      "file": "src/pages/intents/BuchungErfassenPage.tsx",
+      "summary": "/**\n * Buchung erfassen — 3-Schritt-Wizard für telefonische / per Mail eingehende Buchungen.\n * Steps: 1) Ferienhaus wählen → 2) Zeitraum und Gastdaten → 3) Prüfen & speichern.\n * Reads: ferienhaeuser (Pick), buchungen (Belegung, Überschneidungs-Check). Writes: buchungen (via useBuchungErfassenFlow).\n * Composes: IntentWizardShell, EntitySelectStep, AvailabilityRangePicker, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "AvailabilityRangePicker",
+        "Bound",
+        "EntitySelectStep",
+        "Field",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}
