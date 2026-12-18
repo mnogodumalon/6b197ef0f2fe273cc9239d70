@@ -1890,7 +1890,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         "name": "Holiday Homes",
         "app_id": "6b197ed576aee9286b3ae8c6",
         "fields": {
-          "haus_name": "Name of House",
+          "haus_name": "House Name",
           "beschreibung": "Description",
           "max_personen": "Maximum Number of Guests",
           "preis_pro_nacht": "Price per Night (€)"

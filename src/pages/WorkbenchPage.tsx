@@ -65,3 +65,19 @@ export function FilesPage() {
     </SectionLayout>
   );
 }
+
+/**
+ * `#/oeffentliche-seiten`, `#/oeffentliche-seiten/:appId/:slug[/:tab]` (0.0.690): the cards of
+ * `la-klar-public-pages-page` next to the dock; a slug opens that page's detail in the dock.
+ * The address has the tools' shape (the page's main app first). Mounted directly, not through
+ * ReWe's public pages frame: it still mounts the older list and knows no
+ * `identifier`/`tab` yet. The old admin page `#/verwaltung/oeffentliche-seiten` stays.
+ */
+export function PublicPagesPage() {
+  const { slug, tab } = useParams();
+  return (
+    <SectionLayout>
+      <la-klar-public-pages-page className={PAGE_CLASS} appgroup-id={APPGROUP_ID} page={slug} tab={tab} />
+    </SectionLayout>
+  );
+}

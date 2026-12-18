@@ -14,11 +14,12 @@ const APPGROUP_ID = '6b197ef0f2fe273cc9239d70';
 
 const IS_EMBED = new URLSearchParams(window.location.search).has('embed') || window.navigator.userAgent.startsWith('LivingAppsMobile');
 
-// Workbench nav row → the route it stands for, with its subroutes (routes in App.tsx).
-const WORKBENCH_ROWS: ReadonlyArray<readonly [string, string]> = [
-  ['la-klar-files-nav', 'dateien'],
-  ['la-klar-tools-nav', 'werkzeuge'],
-  ['la-klar-public-pages-nav', 'verwaltung/oeffentliche-seiten'],
+// Workbench nav row → the routes it stands for, with their subroutes (routes in App.tsx).
+// „Öffentliche Seiten“: the workbench page (0.0.690) and the older admin page, which stays.
+const WORKBENCH_ROWS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['la-klar-files-nav', ['dateien']],
+  ['la-klar-tools-nav', ['werkzeuge']],
+  ['la-klar-public-pages-nav', ['oeffentliche-seiten', 'verwaltung/oeffentliche-seiten']],
 ];
 
 export function Layout() {
@@ -93,8 +94,9 @@ export function Layout() {
   // the rows are custom elements of the embeds, not React's.
   const section = location.pathname.replace(/^\/+/, '');
   useEffect(() => {
-    for (const [tag, path] of WORKBENCH_ROWS) {
-      for (const el of document.querySelectorAll(tag)) el.toggleAttribute('active', section === path || section.startsWith(`${path}/`));
+    for (const [tag, paths] of WORKBENCH_ROWS) {
+      const here = paths.some(path => section === path || section.startsWith(`${path}/`));
+      for (const el of document.querySelectorAll(tag)) el.toggleAttribute('active', here);
     }
   }, [section]);
 
