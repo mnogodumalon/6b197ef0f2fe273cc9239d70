@@ -1884,13 +1884,13 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
     }
   },
   "en": {
-    "appgroup": "Lakeside Vacation Homes",
+    "appgroup": "Lakeside Holiday Homes",
     "apps": {
       "ferienhaeuser": {
-        "name": "Vacation Homes",
+        "name": "Holiday Homes",
         "app_id": "6b197ed576aee9286b3ae8c6",
         "fields": {
-          "haus_name": "House Name",
+          "haus_name": "Name of House",
           "beschreibung": "Description",
           "max_personen": "Maximum Number of Guests",
           "preis_pro_nacht": "Price per Night (€)"
@@ -1901,7 +1901,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
         "name": "Bookings",
         "app_id": "6b197edc784f8627ce67c8ae",
         "fields": {
-          "haus": "Vacation Home",
+          "haus": "Holiday Home",
           "anreise": "Check-in",
           "abreise": "Check-out",
           "gast_vorname": "First Name",

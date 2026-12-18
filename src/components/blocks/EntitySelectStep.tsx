@@ -646,7 +646,9 @@ export function EntitySelectStep({
                     className={`w-full h-full text-left flex items-start gap-3 ${compact ? 'p-5' : 'p-3.5'} rounded-2xl border transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                       selected
                         ? 'border-primary bg-primary/5'
-                        : 'border-border bg-card hover:bg-accent hover:border-primary/40'
+                        // neutral like the list rows: `bg-accent` is a deep orange in dark mode, and the
+                        // orange title (group-hover:text-primary) and grey subtitle on it were unreadable (live 18.12.2026)
+                        : 'border-border bg-card hover:bg-muted/60 hover:border-primary/40'
                     }`}
                   >
                     {item.icon ? (
